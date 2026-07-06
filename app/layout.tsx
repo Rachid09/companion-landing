@@ -1,37 +1,44 @@
 import type { Metadata, Viewport } from "next";
+import { headers } from "next/headers";
+import { pickLocale } from "./i18n";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: "COMPANION // PHEN-228",
   description:
-    "A first-person recording of the cognito-hazardous entity PHEN-228. Do not look behind you.",
+    "A first-person browser horror game based on the Doctor Nowhere universe. Free. No download. Get early access.",
   robots: { index: true, follow: true },
   openGraph: {
     title: "COMPANION",
-    description: "You are being followed. You have always been followed.",
+    description:
+      "A first-person browser horror game. Free. No download. Get early access.",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "COMPANION",
-    description: "You are being followed.",
+    description: "First-person browser horror game. Get early access.",
   },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
-  themeColor: "#000000",
+  themeColor: "#050505",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const h = await headers();
+  const locale = pickLocale({
+    country: h.get("x-vercel-ip-country"),
+    acceptLanguage: h.get("accept-language"),
+  });
   return (
-    <html lang="en">
+    <html lang={locale}>
       <body>{children}</body>
     </html>
   );

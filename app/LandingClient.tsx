@@ -58,9 +58,9 @@ export default function LandingClient({ locale }: { locale: Locale }) {
   }
 
   return (
-    <main lang={locale}>
-      <div className="corner">
-        SIG.STR <span aria-hidden>▮▮▮▯▯</span>
+    <main>
+      <div className="corner" aria-hidden>
+        SIG.STR <span>▮▮▮▯▯</span>
       </div>
 
       <header className="top-bar" aria-label="broadcast header">
@@ -68,11 +68,11 @@ export default function LandingClient({ locale }: { locale: Locale }) {
           <span className="rec-dot" aria-hidden /> REC // CH.04
         </span>
         <span>DOCTOR NOWHERE BROADCAST NETWORK</span>
-        <span>{clock}</span>
+        <span suppressHydrationWarning>{clock}</span>
       </header>
 
       <section className="hero">
-        <div className="eyebrow">TRANSMISSION 228 // INCOMING</div>
+        <p className="eyebrow">TRANSMISSION 228 // INCOMING</p>
 
         <h1 className="title" aria-label="COMPANION">
           COMPANION
@@ -140,19 +140,6 @@ export default function LandingClient({ locale }: { locale: Locale }) {
         <span>//SIGNAL WEAK//</span>
         <span>BROADCAST WILL RESUME SHORTLY</span>
       </footer>
-
-      <p
-        className="footnote"
-        style={{
-          padding: "18px 12px",
-          borderTop: "1px dashed var(--fg-mute)",
-        }}
-      >
-        Content warning: PHEN-228 is classified cognito-hazardous. Prolonged
-        exposure to broadcast recordings has been linked to persistent auditory
-        presence and non-consensual companionship. Viewer discretion is strongly
-        advised.
-      </p>
     </main>
   );
 }
